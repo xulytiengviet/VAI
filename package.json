@@ -1,0 +1,14 @@
+{
+  "name": "vai-research-simulator",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test",
+    "simulate": "node src/cli.mjs",
+    "studio": "node scripts/serve.mjs"
+  }
+}

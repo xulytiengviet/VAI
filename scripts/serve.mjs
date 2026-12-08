@@ -1,0 +1,3 @@
+import {createServer} from 'node:http';import {readFile} from 'node:fs/promises';
+const routes={'/':['../index.html','text/html; charset=utf-8'],'/src/core.mjs':['../src/core.mjs','text/javascript; charset=utf-8']};
+createServer(async(req,res)=>{const route=routes[req.url];if(req.method!=='GET'||!route){res.writeHead(404);return res.end('Not found')}try{const data=await readFile(new URL(route[0],import.meta.url));res.writeHead(200,{'Content-Type':route[1],'X-Content-Type-Options':'nosniff'});res.end(data)}catch{res.writeHead(500);res.end('Read error')}}).listen(8080,'127.0.0.1',()=>console.log('http://127.0.0.1:8080'));

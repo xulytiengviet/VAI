@@ -1,0 +1,72 @@
+{
+  "source": "arXiv:2612.05507v1",
+  "mode": "reference only; not executable distributed recipe",
+  "base": "Nemotron 3 Super 120B-A12B Base BF16",
+  "cpt": {
+    "vi": 0.6,
+    "replay": 0.4,
+    "context": 8192,
+    "steps": 6000,
+    "globalBatch": 2048,
+    "microBatch": 4,
+    "peakLR": 0.00001,
+    "minLR": 1e-7,
+    "warmup": 213,
+    "decay": 600,
+    "tp": 2,
+    "pp": 4,
+    "ep": 8,
+    "saveEvery": 300
+  },
+  "sft": {
+    "context": [
+      8192,
+      131072
+    ],
+    "replay": 0.85,
+    "long": 0.15,
+    "assistantOnly": true,
+    "globalBatch": 64,
+    "microBatch": 1,
+    "lr": 0.00001
+  },
+  "rlvr": {
+    "group": 8,
+    "context": 65536,
+    "lr": 0.000003,
+    "clipLow": 0.2,
+    "clipHigh": 0.28,
+    "invalid": -2.5,
+    "repetition": 0.2,
+    "mix": [
+      8.38,
+      15.27,
+      28.54,
+      26.01,
+      21.8
+    ]
+  },
+  "opd": {
+    "group": 4,
+    "teacher": "Nemotron 3 Ultra 550B-A55B",
+    "teacherWeight": 1,
+    "environmentWeight": 0.8,
+    "advantageMax": 20,
+    "invalid": -1.5,
+    "mix": [
+      25.76,
+      1.62,
+      30.67,
+      28.79,
+      13.16
+    ]
+  },
+  "mtp": {
+    "trainHorizon": 5,
+    "inferenceHorizon": 3
+  },
+  "ptq": [
+    "FP8",
+    "NVFP4"
+  ]
+}
